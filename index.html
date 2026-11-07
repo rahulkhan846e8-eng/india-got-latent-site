@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>India's Got Latent: Watch & Stream Episodes Free</title>
+  <meta name="description" content="Watch and stream all episodes of India's Got Latent with Samay Raina! Season 1, Season 2, bonus segments, uncensored comedy and upload your own videos." />
+  <meta name="theme-color" content="#8b5cf6" />
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- =========================================================================
+       HEADER
+       ========================================================================= -->
+  <header>
+    <div class="header-inner">
+      <a class="header-logo" href="index.html">
+        <div class="logo-badge">⚡</div>
+        <div class="logo-text-group">
+          <span class="logo-title">India's Got Latent</span>
+          <span class="logo-subtitle">Stream &amp; Fan Archive</span>
+        </div>
+      </a>
+
+      <!-- Real-time Live Search Bar -->
+      <div class="header-search">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="search-input" placeholder="Search episodes, guests, titles..." autocomplete="off" />
+        <button type="button" id="clear-search" class="clear-search" aria-label="Clear search">&times;</button>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="header-nav">
+        <a href="index.html" class="active">Episodes</a>
+        <a href="upload.html">Upload Video</a>
+        <a href="info.html?tab=about">About</a>
+        <a href="info.html?tab=faq">FAQ</a>
+        <a href="info.html?tab=contact">Contact</a>
+      </nav>
+
+      <!-- Action Buttons & Theme Picker -->
+      <div class="header-actions">
+        <!-- Theme Customizer Dropdown -->
+        <div class="theme-picker-wrap">
+          <button type="button" class="btn-theme-trigger" id="theme-trigger" title="Change Theme Color">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M12 2a10 10 0 0 1 10 10c0 5.523-4.477 10-10 10a10 10 0 0 1 0-20z" fill="currentColor"></path>
+            </svg>
+          </button>
+          <div class="theme-dropdown" id="theme-dropdown">
+            <button class="theme-option" data-theme="purple">
+              <span class="theme-dot" style="background:#8b5cf6"></span>
+              <span>Neon Violet</span>
+            </button>
+            <button class="theme-option" data-theme="blue">
+              <span class="theme-dot" style="background:#06b6d4"></span>
+              <span>Electric Cyan</span>
+            </button>
+            <button class="theme-option" data-theme="emerald">
+              <span class="theme-dot" style="background:#10b981"></span>
+              <span>Matrix Emerald</span>
+            </button>
+            <button class="theme-option" data-theme="crimson">
+              <span class="theme-dot" style="background:#f43f5e"></span>
+              <span>Crimson Flame</span>
+            </button>
+            <button class="theme-option" data-theme="amber">
+              <span class="theme-dot" style="background:#f59e0b"></span>
+              <span>Sunset Amber</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Direct Upload Button -->
+        <a href="upload.html" class="btn-upload-nav">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          Upload Video
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       HERO FEATURED EPISODE BANNER
+       ========================================================================= -->
+  <div id="hero-area"></div>
+
+  <!-- =========================================================================
+       MAIN CONTENT & CATEGORIES
+       ========================================================================= -->
+  <main>
+    <!-- Filter Pills Bar -->
+    <div class="filter-bar">
+      <div class="category-pills">
+        <button class="pill-btn active" data-filter="all">
+          All Episodes <span class="pill-count" id="cnt-all">0</span>
+        </button>
+        <button class="pill-btn" data-filter="s2">
+          Season 2 <span class="pill-count" id="cnt-s2">0</span>
+        </button>
+        <button class="pill-btn" data-filter="s1">
+          Season 1 <span class="pill-count" id="cnt-s1">0</span>
+        </button>
+        <button class="pill-btn" data-filter="special">
+          Specials &amp; Shows <span class="pill-count" id="cnt-specials">0</span>
+        </button>
+        <button class="pill-btn" data-filter="bonus">
+          Bonus Segments <span class="pill-count" id="cnt-bonus">0</span>
+        </button>
+        <button class="pill-btn" data-filter="uploads">
+          ⭐ My Uploads <span class="pill-count" id="cnt-uploads">0</span>
+        </button>
+        <button class="pill-btn" data-filter="watchlist">
+          🔖 Watchlist <span class="pill-count" id="cnt-watchlist">0</span>
+        </button>
+        <button class="pill-btn" data-filter="continue">
+          ▶️ Continue Watching <span class="pill-count" id="cnt-continue">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Dynamic Content Grid -->
+    <div id="content-area"></div>
+  </main>
+
+  <!-- =========================================================================
+       FOOTER
+       ========================================================================= -->
+  <footer>
+    <div class="footer-inner">
+      <p>&copy; 2026 India's Got Latent Fan Project &amp; Video Streaming Studio. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="index.html">Episodes</a> &bull;
+        <a href="upload.html">Upload Video</a> &bull;
+        <a href="info.html?tab=about">About</a> &bull;
+        <a href="info.html?tab=faq">FAQ</a> &bull;
+        <a href="info.html?tab=contact">Contact Us</a> &bull;
+        <a href="info.html?tab=dmca">DMCA</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/db.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

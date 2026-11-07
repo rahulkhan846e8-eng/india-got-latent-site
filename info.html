@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>About, FAQ &amp; Contact - India's Got Latent</title>
+  <meta name="description" content="About India's Got Latent streaming site, frequently asked questions, contact form, and DMCA copyright policy." />
+  <meta name="theme-color" content="#8b5cf6" />
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- =========================================================================
+       HEADER
+       ========================================================================= -->
+  <header>
+    <div class="header-inner">
+      <a class="header-logo" href="index.html">
+        <div class="logo-badge">⚡</div>
+        <div class="logo-text-group">
+          <span class="logo-title">India's Got Latent</span>
+          <span class="logo-subtitle">Information &amp; Support</span>
+        </div>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav class="header-nav">
+        <a href="index.html">Episodes</a>
+        <a href="upload.html">Upload Video</a>
+        <a href="info.html?tab=about" class="info-nav-link" data-tab="about">About</a>
+        <a href="info.html?tab=faq" class="info-nav-link" data-tab="faq">FAQ</a>
+        <a href="info.html?tab=contact" class="info-nav-link" data-tab="contact">Contact</a>
+      </nav>
+
+      <!-- Action Buttons & Theme Picker -->
+      <div class="header-actions">
+        <!-- Theme Customizer Dropdown -->
+        <div class="theme-picker-wrap">
+          <button type="button" class="btn-theme-trigger" id="theme-trigger" title="Change Theme Color">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M12 2a10 10 0 0 1 10 10c0 5.523-4.477 10-10 10a10 10 0 0 1 0-20z" fill="currentColor"></path>
+            </svg>
+          </button>
+          <div class="theme-dropdown" id="theme-dropdown">
+            <button class="theme-option" data-theme="purple">
+              <span class="theme-dot" style="background:#8b5cf6"></span>
+              <span>Neon Violet</span>
+            </button>
+            <button class="theme-option" data-theme="blue">
+              <span class="theme-dot" style="background:#06b6d4"></span>
+              <span>Electric Cyan</span>
+            </button>
+            <button class="theme-option" data-theme="emerald">
+              <span class="theme-dot" style="background:#10b981"></span>
+              <span>Matrix Emerald</span>
+            </button>
+            <button class="theme-option" data-theme="crimson">
+              <span class="theme-dot" style="background:#f43f5e"></span>
+              <span>Crimson Flame</span>
+            </button>
+            <button class="theme-option" data-theme="amber">
+              <span class="theme-dot" style="background:#f59e0b"></span>
+              <span>Sunset Amber</span>
+            </button>
+          </div>
+        </div>
+
+        <a href="upload.html" class="btn-upload-nav">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          Upload Video
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       INFO TABS CONTAINER
+       ========================================================================= -->
+  <div class="info-container">
+    <div class="info-nav-tabs">
+      <button type="button" class="info-tab active" data-tab="about">About</button>
+      <button type="button" class="info-tab" data-tab="faq">FAQ</button>
+      <button type="button" class="info-tab" data-tab="contact">Contact Us</button>
+      <button type="button" class="info-tab" data-tab="dmca">DMCA &amp; Legal</button>
+    </div>
+
+    <!-- TAB 1: ABOUT -->
+    <div id="content-about" class="info-content-card">
+      <h1 class="info-section-title">About India's Got Latent</h1>
+      <p class="info-text">
+        Welcome to the ultimate stream portal for <strong>India's Got Latent</strong>, the viral, unhinged comedy talent show created and hosted by stand-up comedian <strong>Samay Raina</strong>.
+      </p>
+      <p class="info-text">
+        In this groundbreaking series, contestants showcase their raw, eccentric, and hilarious latent talents before a panel of celebrity judges, internet legends, and fellow stand-up comedians.
+      </p>
+      <p class="info-text">
+        This platform serves as a modern archive providing instant, free access to all Season 1, Season 2, bonus segments, deleted scenes, and comedy specials, along with a personal creator studio enabling you to stream your own videos directly on the platform!
+      </p>
+    </div>
+
+    <!-- TAB 2: FAQ -->
+    <div id="content-faq" class="info-content-card" style="display:none">
+      <h1 class="info-section-title">Frequently Asked Questions</h1>
+      <div class="faq-accordion">
+        <div class="faq-item open">
+          <button type="button" class="faq-question">
+            <span>Is this platform 100% free to use?</span>
+            <span>▾</span>
+          </button>
+          <div class="faq-answer">
+            Yes, absolutely! All episodes and features, including streaming, watchlists, playback resume, comments, and video uploads are completely free.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question">
+            <span>How do I upload and stream my own videos?</span>
+            <span>▾</span>
+          </button>
+          <div class="faq-answer">
+            Click on <strong>"Upload Video"</strong> in the top navigation. You can either drag and drop a local video file (.mp4, .webm, .mkv), paste a YouTube video link, or input a direct video stream URL. The platform automatically extracts the duration, captures a thumbnail frame, and lets you stream it instantly!
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question">
+            <span>Can I customize the colors and theme of the website?</span>
+            <span>▾</span>
+          </button>
+          <div class="faq-answer">
+            Yes! Click on the palette icon in the top header. You can pick between Neon Violet, Electric Cyan, Matrix Emerald, Crimson Flame, and Sunset Amber. Your choice is saved automatically!
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question">
+            <span>Where are my uploaded videos stored?</span>
+            <span>▾</span>
+          </button>
+          <div class="faq-answer">
+            Video files uploaded from your computer are securely stored in your browser's persistent <strong>IndexedDB</strong> storage. You can also export your catalog as <code>okcdn.json</code> from the Creator Studio anytime to share or back it up!
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: CONTACT US -->
+    <div id="content-contact" class="info-content-card" style="display:none">
+      <h1 class="info-section-title">Contact &amp; Feedback</h1>
+      <p class="info-text">Have a suggestion, question, or inquiry? Send us a message below:</p>
+
+      <form id="contact-form" class="contact-form" onsubmit="handleContactSubmit(event)">
+        <div class="form-group">
+          <label class="form-label">Your Name</label>
+          <input type="text" class="form-input" id="contact-name" placeholder="Rahul Khan" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" class="form-input" id="contact-email" placeholder="name@example.com" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Subject</label>
+          <input type="text" class="form-input" id="contact-subject" placeholder="General Inquiry / Video Feedback" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Message</label>
+          <textarea class="form-textarea" id="contact-message" rows="5" placeholder="Write your message here..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit-upload" style="width:auto;align-self:flex-start">Send Message</button>
+      </form>
+    </div>
+
+    <!-- TAB 4: DMCA -->
+    <div id="content-dmca" class="info-content-card" style="display:none">
+      <h1 class="info-section-title">DMCA &amp; Copyright Policy</h1>
+      <p class="info-text">
+        India's Got Latent Fan Archive is an unofficial, community-operated tribute project. We respect the intellectual property of creators and copyright holders.
+      </p>
+      <p class="info-text">
+        Content embedded or indexed here is hosted on third-party video networks (such as YouTube and public streaming services). If you believe your copyrighted work is accessible in a manner that constitutes infringement, please submit a notice detailing the work, URL, and proof of authorization.
+      </p>
+      <p class="info-text">
+        Contact for copyright notices: <code>copyright@latentsite.org</code>. Requests are processed within 24 to 48 hours.
+      </p>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       FOOTER
+       ========================================================================= -->
+  <footer>
+    <div class="footer-inner">
+      <p>&copy; 2026 India's Got Latent Fan Project. This is an unofficial, community-run fan archive.</p>
+      <div class="footer-links">
+        <a href="index.html">Episodes</a> &bull;
+        <a href="upload.html">Upload Video</a> &bull;
+        <a href="info.html?tab=about">About</a> &bull;
+        <a href="info.html?tab=faq">FAQ</a> &bull;
+        <a href="info.html?tab=contact">Contact Us</a> &bull;
+        <a href="info.html?tab=dmca">DMCA</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/theme.js"></script>
+  <script>
+    // Tab switching logic
+    function setTab(tabName) {
+      document.querySelectorAll('.info-tab').forEach(t => {
+        t.classList.toggle('active', t.dataset.tab === tabName);
+      });
+
+      ['about', 'faq', 'contact', 'dmca'].forEach(tab => {
+        const el = document.getElementById(`content-${tab}`);
+        if (el) el.style.display = tab === tabName ? 'block' : 'none';
+      });
+
+      // Update URL search query
+      const url = new URL(window.location);
+      url.searchParams.set('tab', tabName);
+      window.history.replaceState({}, '', url);
+    }
+
+    document.querySelectorAll('.info-tab').forEach(btn => {
+      btn.addEventListener('click', () => setTab(btn.dataset.tab));
+    });
+
+    // Read initial tab from URL query
+    const initialTab = new URLSearchParams(window.location.search).get('tab') || 'about';
+    setTab(initialTab);
+
+    // FAQ Accordion click
+    document.querySelectorAll('.faq-question').forEach(q => {
+      q.addEventListener('click', () => {
+        const item = q.closest('.faq-item');
+        item.classList.toggle('open');
+      });
+    });
+
+    // Contact Form submission
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      alert('Thank you! Your message has been received. We will get back to you soon.');
+      e.target.reset();
+    }
+
+    // Theme dropdown trigger
+    const themeTrigger = document.getElementById('theme-trigger');
+    const themeDropdown = document.getElementById('theme-dropdown');
+    if (themeTrigger && themeDropdown) {
+      themeTrigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        themeDropdown.classList.toggle('open');
+      });
+      document.addEventListener('click', () => themeDropdown.classList.remove('open'));
+    }
+
+    document.querySelectorAll('.theme-option').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const themeKey = btn.dataset.theme;
+        if (window.ThemeManager) window.ThemeManager.applyTheme(themeKey);
+      });
+    });
+  </script>
+</body>
+</html>

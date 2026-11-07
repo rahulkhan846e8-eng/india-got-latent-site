@@ -1,0 +1,16 @@
+# Node & npm (if ever used)
+node_modules/
+npm-debug.log*
+
+# Windows temporary files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Editor directories
+.vscode/
+.idea/
+
+# Local logs
+*.log
