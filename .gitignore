@@ -14,3 +14,7 @@ $RECYCLE.BIN/
 
 # Local logs
 *.log
+
+# Netlify local state
+.netlify/
+.netlify
