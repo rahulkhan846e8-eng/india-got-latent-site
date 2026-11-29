@@ -1,11 +1,21 @@
 /**
  * theme.js - Dynamic Color & Accent Customizer
- * Allows users to change colors on the fly and persists selection.
+ * Default: Disney+ Midnight Blue (#040714 / #0063e5)
  */
 
 const THEMES = {
+  disney: {
+    name: 'Disney+ Midnight (Default)',
+    accent: '#0063e5',
+    accent2: '#1f80e0',
+    accentGlow: 'rgba(0, 99, 229, 0.45)',
+    bg: '#040714',
+    surface: '#090b13',
+    card: '#131622',
+    border: 'rgba(249, 249, 249, 0.1)'
+  },
   purple: {
-    name: 'Neon Violet (Default)',
+    name: 'Neon Violet',
     accent: '#8b5cf6',
     accent2: '#ec4899',
     accentGlow: 'rgba(139, 92, 246, 0.35)',
@@ -43,25 +53,15 @@ const THEMES = {
     surface: '#1e0f13',
     card: '#291419',
     border: '#421d25'
-  },
-  amber: {
-    name: 'Sunset Amber',
-    accent: '#f59e0b',
-    accent2: '#eab308',
-    accentGlow: 'rgba(245, 158, 11, 0.35)',
-    bg: '#120f08',
-    surface: '#1e180d',
-    card: '#292011',
-    border: '#42331b'
   }
 };
 
 function getActiveTheme() {
-  return localStorage.getItem('latent_theme_accent') || 'purple';
+  return localStorage.getItem('latent_theme_accent') || 'disney';
 }
 
 function applyTheme(themeKey) {
-  const theme = THEMES[themeKey] || THEMES.purple;
+  const theme = THEMES[themeKey] || THEMES.disney;
   const root = document.documentElement;
 
   root.style.setProperty('--accent', theme.accent);
@@ -75,17 +75,14 @@ function applyTheme(themeKey) {
   document.body.setAttribute('data-theme', themeKey);
   localStorage.setItem('latent_theme_accent', themeKey);
 
-  // Update active state in picker UI if present
   document.querySelectorAll('.theme-option').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.theme === themeKey);
   });
 }
 
-// Initialize on page load
 document.addEventListener('DOMContentLoaded', () => {
   applyTheme(getActiveTheme());
 });
-// Apply immediately to avoid flash
 applyTheme(getActiveTheme());
 
 window.ThemeManager = {
