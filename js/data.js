@@ -477,11 +477,11 @@
   {
     "title": "Season 2 Episode 01 | ft. Alia Bhatt, Sharvari, Ashish Solanki",
     "season": "s2",
-    "type": "youtube",
+    "type": "mp4",
+    "url": "https://huggingface.co/datasets/gendudoraemon/videos/resolve/main/INDIA%E2%80%99S%20GOT%20LATENT%20S2%20EP1%20ft.%20Alia%20Bhatt%2C%20Sharvari%2C%20Ashish%20Solanki.mp4",
     "youtubeId": "eHTXQW58WhA",
-    "thumbnail": "https://indiassgottlatent.freeforall.dev/img/2dfkpv.webp",
-    "localImage": "2dfkpv.webp",
-    "description": "Full episode online stream. Free community fan archive.",
+    "thumbnail": "https://i.ytimg.com/vi/eHTXQW58WhA/hqdefault.jpg",
+    "description": "Full episode online stream. Direct ad-free MP4 stream.",
     "dataId": "s2-01"
   },
   {
