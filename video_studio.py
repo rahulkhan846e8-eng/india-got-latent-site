@@ -417,7 +417,10 @@ class VideoStudioApp(tk.Tk):
             scales = ";".join(f"[s{i}]scale=-2:{p['height']}[v{i}]" for i, p in enumerate(encode_profiles))
             fc = f"[0:v]split={n}{splits};{scales}"
 
-        cmd = [FFMPEG_BIN, "-y", "-i", filepath, "-filter_complex", fc]
+        cmd = [FFMPEG_BIN, "-y"]
+        if encoder in ("h264_qsv", "h264_nvenc", "h264_amf"):
+            cmd.extend(["-hwaccel", "auto"])
+        cmd.extend(["-i", filepath, "-filter_complex", fc])
 
         for i, prof in enumerate(encode_profiles):
             out_file = os.path.join(out_dir, f"{prof['height']}p.mp4")
@@ -474,7 +477,9 @@ class VideoStudioApp(tk.Tk):
         # 2. Separate matching source quality (instant stream copy!) vs lower qualities
         copy_profiles = []
         encode_profiles = []
-        can_stream_copy = filepath.lower().endswith(".mp4") and self.source_codec in ("h264", "avc", "avc1")
+        can_stream_copy = filepath.lower().endswith(".mp4") and self.source_codec in (
+            "h264", "avc", "avc1", "av1", "av01", "vp9", "hevc", "h265"
+        )
 
         for p in profiles:
             if can_stream_copy and p["height"] == self.source_height:
