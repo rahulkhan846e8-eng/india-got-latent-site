@@ -9,6 +9,7 @@
  */
 
 let plyrPlayer = null;
+let hlsInstance = null;
 let currentEpisode = null;
 let allEpisodesList = [];
 let nextEpisodeTimer = null;
@@ -113,7 +114,7 @@ function renderEpisodeDetails(ep) {
   // Download button (for custom or direct MP4)
   const downloadBtn = document.getElementById('btn-download');
   if (downloadBtn) {
-    if (ep.isCustom || ep.type === 'blob' || ep.url) {
+    if (ep.isCustom || ep.type === 'blob' || ep.url || (Array.isArray(ep.sources) && ep.sources.length)) {
       downloadBtn.style.display = 'inline-flex';
     } else {
       downloadBtn.style.display = 'none';
@@ -128,7 +129,11 @@ async function loadAndMountVideo(ep) {
   const container = document.getElementById('player-content');
   if (!container) return;
 
-  // Cleanup old player if existing
+  // Cleanup old player / HLS if existing
+  if (hlsInstance) {
+    try { hlsInstance.destroy(); } catch (e) {}
+    hlsInstance = null;
+  }
   if (plyrPlayer) {
     try { plyrPlayer.destroy(); } catch (e) {}
     plyrPlayer = null;
@@ -137,7 +142,7 @@ async function loadAndMountVideo(ep) {
   const poster = ep.thumbnail || (ep.youtubeId ? `https://i.ytimg.com/vi/${ep.youtubeId}/hqdefault.jpg` : '');
 
   // 1. User Uploaded Video from IndexedDB
-  if (ep.type === 'blob' || (ep.isCustom && !ep.youtubeId && !ep.url)) {
+  if (ep.type === 'blob' || (ep.isCustom && !ep.youtubeId && !ep.url && !ep.sources)) {
     const videoBlob = await LatentDB.getVideoBlobFromIndexedDB(ep.dataId);
     if (videoBlob) {
       const blobUrl = URL.createObjectURL(videoBlob);
@@ -155,18 +160,94 @@ async function loadAndMountVideo(ep) {
     }
   }
 
-  // 2. Direct MP4 / WebM URL
-  if (ep.type === 'mp4' || ep.url) {
+  // 2. HLS (.m3u8) Adaptive Stream
+  if (ep.type === 'hls' || (ep.url && ep.url.includes('.m3u8'))) {
     container.innerHTML = `
       <div class="video-frame-wrap" id="video-wrap">
-        <video id="main-player" playsinline controls poster="${poster}">
-          <source src="${ep.url}" type="video/mp4" />
-        </video>
+        <video id="main-player" playsinline controls poster="${poster}"></video>
         ${renderDtapOverlays()}
       </div>
     `;
-    setupPlyr('#main-player');
-    setupDownloadAction(ep.url, `${ep.title || 'video'}.mp4`);
+    const videoEl = document.getElementById('main-player');
+
+    if (typeof Hls !== 'undefined' && Hls.isSupported()) {
+      hlsInstance = new Hls();
+      hlsInstance.loadSource(ep.url);
+      hlsInstance.attachMedia(videoEl);
+      hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => {
+        const availableQualities = hlsInstance.levels
+          .map(l => l.height)
+          .filter(Boolean)
+          .filter((v, i, a) => a.indexOf(v) === i)
+          .sort((a, b) => b - a);
+
+        if (availableQualities.length > 0) {
+          setupPlyr('#main-player', {
+            quality: {
+              default: availableQualities.includes(720) ? 720 : availableQualities[0],
+              options: availableQualities,
+              forced: true,
+              onChange: (newQuality) => {
+                hlsInstance.levels.forEach((level, levelIndex) => {
+                  if (level.height === newQuality) {
+                    hlsInstance.currentLevel = levelIndex;
+                  }
+                });
+              }
+            }
+          });
+        } else {
+          setupPlyr('#main-player');
+        }
+      });
+    } else if (videoEl.canPlayType('application/vnd.apple.mpegurl')) {
+      videoEl.src = ep.url;
+      setupPlyr('#main-player');
+    } else {
+      setupPlyr('#main-player');
+    }
+    return;
+  }
+
+  // 3. Multi-Quality Direct MP4 (ep.sources) OR Single Direct MP4 (ep.url)
+  if (ep.type === 'mp4' || ep.url || (Array.isArray(ep.sources) && ep.sources.length > 0)) {
+    container.innerHTML = `
+      <div class="video-frame-wrap" id="video-wrap">
+        <video id="main-player" playsinline controls poster="${poster}"></video>
+        ${renderDtapOverlays()}
+      </div>
+    `;
+    const videoEl = document.getElementById('main-player');
+
+    if (Array.isArray(ep.sources) && ep.sources.length > 0) {
+      const sorted = [...ep.sources].sort((a, b) => Number(b.size) - Number(a.size));
+      const sizes = sorted.map(s => Number(s.size)).filter(Boolean);
+
+      sorted.forEach(s => {
+        const srcEl = document.createElement('source');
+        srcEl.src = s.url;
+        srcEl.type = 'video/mp4';
+        if (s.size) srcEl.setAttribute('size', s.size);
+        videoEl.appendChild(srcEl);
+      });
+      videoEl.load();
+
+      const defaultQ = sizes.includes(720) ? 720 : (sizes[0] || 720);
+      setupPlyr('#main-player', {
+        quality: { default: defaultQ, options: sizes }
+      });
+      setupDownloadAction(sorted[0].url, `${ep.title || 'video'}-${sorted[0].size || 'hd'}p.mp4`);
+    } else {
+      const srcEl = document.createElement('source');
+      srcEl.src = ep.url;
+      srcEl.type = 'video/mp4';
+      srcEl.setAttribute('size', 1080);
+      videoEl.appendChild(srcEl);
+      videoEl.load();
+
+      setupPlyr('#main-player');
+      setupDownloadAction(ep.url, `${ep.title || 'video'}.mp4`);
+    }
     return;
   }
 
@@ -248,7 +329,7 @@ function mountYouTubePlayer(container, ytId) {
 /**
  * Setup Plyr instance with controls and event handlers
  */
-function setupPlyr(selector) {
+function setupPlyr(selector, extraOptions = {}) {
   if (typeof Plyr === 'undefined') {
     console.warn('Plyr library not found, relying on native player');
     return;
@@ -263,7 +344,8 @@ function setupPlyr(selector) {
     speed: { selected: 1, options: [0.5, 0.75, 1, 1.25, 1.5, 2] },
     fullscreen: { enabled: true, fallback: true, iosNative: true },
     keyboard: { focused: true, global: true },
-    tooltips: { controls: true, seek: true }
+    tooltips: { controls: true, seek: true },
+    ...extraOptions
   });
 
   window.activePlayer = plyrPlayer;
