@@ -19,5 +19,6 @@ $RECYCLE.BIN/
 .netlify/
 .netlify
 
-# Encoded local video outputs
+# Encoded local video outputs & studio uploads
 encoded/
+studio-uploads/
